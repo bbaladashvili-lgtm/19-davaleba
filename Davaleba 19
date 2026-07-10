@@ -1,0 +1,376 @@
+src
+ ├── assets
+ │    ├── image-product-1.jpg
+ │    ├── image-product-2.jpg
+ │    ├── image-product-3.jpg
+ │    ├── image-product-4.jpg
+ │    ├── image-product-1-thumbnail.jpg
+ │    ├── image-product-2-thumbnail.jpg
+ │    ├── image-product-3-thumbnail.jpg
+ │    ├── image-product-4-thumbnail.jpg
+ │    ├── image-avatar.png
+ │    ├── icon-cart.svg
+ │    ├── icon-plus.svg
+ │    ├── icon-minus.svg
+ │    ├── logo.svg
+ │    └── ...
+ ├── App.jsx
+ ├── App.css
+ └── index.js
+import { useState } from "react";
+import "./App.css";
+
+import product1 from "./assets/image-product-1.jpg";
+import product2 from "./assets/image-product-2.jpg";
+import product3 from "./assets/image-product-3.jpg";
+import product4 from "./assets/image-product-4.jpg";
+
+import thumb1 from "./assets/image-product-1-thumbnail.jpg";
+import thumb2 from "./assets/image-product-2-thumbnail.jpg";
+import thumb3 from "./assets/image-product-3-thumbnail.jpg";
+import thumb4 from "./assets/image-product-4-thumbnail.jpg";
+
+import avatar from "./assets/image-avatar.png";
+import cartIcon from "./assets/icon-cart.svg";
+const products = [
+  { image: product1, thumb: thumb1 },
+  { image: product2, thumb: thumb2 },
+  { image: product3, thumb: thumb3 },
+  { image: product4, thumb: thumb4 },
+];
+
+const [activeImage, setActiveImage] = useState(0);
+const [count, setCount] = useState(0);
+const [cartCount, setCartCount] = useState(0);
+const increase = () => {
+  setCount(count + 1);
+};
+
+const decrease = () => {
+  if (count > 0) {
+    setCount(count - 1);
+  }
+};
+
+const addToCart = () => {
+  if (count > 0) {
+    setCartCount(cartCount + count);
+    setCount(0);
+  }
+};
+return (
+  <div className="container">
+    <nav className="navbar">
+      <div className="left-nav">
+        <h2 className="logo">sneakers</h2>
+
+        <ul className="nav-links">
+          <li>Collections</li>
+          <li>Men</li>
+          <li>Women</li>
+          <li>About</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+
+      <div className="right-nav">
+        <div className="cart">
+          <img src={cartIcon} alt="cart" />
+          {cartCount > 0 && (
+            <span className="cart-count">{cartCount}</span>
+          )}
+        </div>
+
+        <img src={avatar} alt="avatar" className="avatar" />
+      </div>
+    </nav>
+
+    <main className="product-content">
+      <section className="gallery">
+        <div className="main-image">
+          <img
+            src={products[activeImage].image}
+            alt="product"
+          />
+        </div>
+
+        <div className="thumbnails">
+          {products.map((item, index) => (
+            <img
+              key={index}
+              src={item.thumb}
+              alt=""
+              className={
+                activeImage === index
+                  ? "thumbnail active"
+                  : "thumbnail"
+              }
+              onClick={() => setActiveImage(index)}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="details">
+        <p className="company">SNEAKER COMPANY</p>
+
+        <h1>Fall Limited Edition Sneakers</h1>
+
+        <p className="description">
+          These low-profile sneakers are your perfect casual wear
+          companion. Featuring a durable rubber outer sole,
+          they’ll withstand everything the weather can offer.
+        </p>
+
+        <div className="price">
+          <div className="current-price">
+            <h2>$125.00</h2>
+
+            <span>50%</span>
+          </div>
+
+          <p className="old-price">$250.00</p>
+        </div>
+
+        <div className="buttons">
+          <div className="counter">
+            <button onClick={decrease}>-</button>
+
+            <span>{count}</span>
+
+            <button onClick={increase}>+</button>
+          </div>
+
+          <button
+            className="add-cart"
+            onClick={addToCart}
+          >
+            <img src={cartIcon} alt="" />
+            Add to cart
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+);* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Kumbh Sans", sans-serif;
+}
+
+body {
+  background: white;
+  color: #1d2026;
+}
+
+.container {
+  width: 1110px;
+  margin: auto;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 110px;
+  border-bottom: 1px solid #e4e9f2;
+}
+
+.left-nav {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+
+.nav-links li {
+  color: #69707d;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.nav-links li:hover {
+  color: black;
+}
+
+.right-nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.cart {
+  position: relative;
+  cursor: pointer;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right:
+/* ================= DETAILS ================= */
+
+.details {
+  width: 445px;
+}
+
+.company {
+  color: #ff7d1a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.details h1 {
+  font-size: 44px;
+  line-height: 48px;
+  margin-bottom: 32px;
+}
+
+.description {
+  color: #69707d;
+  line-height: 26px;
+  margin-bottom: 28px;
+}
+
+.price {
+  margin-bottom: 32px;
+}
+
+.current-price {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.current-price h2 {
+  font-size: 28px;
+}
+
+.current-price span {
+  background: #ffeee2;
+  color: #ff7d1a;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.old-price {
+  color: #b6bcc8;
+  text-decoration: line-through;
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+/* ================= BUTTONS ================= */
+
+.buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.counter {
+  width: 160px;
+  height: 56px;
+ /* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    padding: 0 24px;
+  }
+
+  .navbar {
+    height: 68px;
+    border-bottom: none;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .avatar {
+    width: 28px;
+  }
+
+  .right-nav {
+    gap: 24px;
+  }
+
+  .product-content {
+    flex-direction: column;
+    margin-top: 24px;
+    gap: 32px;
+  }
+
+  .gallery {
+    width: 100%;
+  }
+
+  .main-image img {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .thumbnails {
+    display: none;
+  }
+
+  .details {
+    width: 100%;
+  }
+
+  .company {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  .details h1 {
+    font-size: 28px;
+    line-height: 32px;
+    margin-bottom: 16px;
+  }
+
+  .description {
+    font-size: 15px;
+    line-height: 25px;
+  }
+
+  .price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .old-price {
+    margin-top: 0;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .counter {
+    width: 100%;
+  }
+
+  .add-cart {
+    width: 100%;
+    height: 56px;
+  }
+}
